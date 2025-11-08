@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>สุขสันต์วันเกิด 🎂</title>
+  <style>
+    /* ====== พื้นฐาน ====== */
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ffd166;
+      --muted:#cbd5e1;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: radial-gradient(circle at 10% 10%, #111827 0%, #071426 40%, #01040a 100%), linear-gradient(180deg,#071334,#001021);
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    /* ====== กล่องหลัก ====== */
+    .card{
+      width:100%;
+      max-width:920px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+    }
+
+    /* ====== รูปเพื่อน ====== */
+    .avatar{
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      overflow:hidden;
+      display:inline-block;
+      border:6px solid rgba(255,255,255,0.06);
+      box-shadow:0 8px 24px rgba(2,6,23,0.6);
+      margin-bottom:16px;
+      background:linear-gradient(180deg,#0b1220,#071427);
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block;}
+
+    /* ====== ชื่อเพื่อน ====== */
+    h1{
+      margin:8px 0 4px;
+      font-size:36px;
+      line-height:1;
+      color:var(--accent);
+      text-shadow: 0 6px 28px rgba(255,177,64,0.08);
+      letter-spacing:0.6px;
+      transform-origin:center;
+      animation: popName 1.2s ease both;
+    }
+    @keyframes popName{
+      0%{transform:scale(.7) translateY(10px); opacity:0}
+      60%{transform:scale(1.08) translateY(-6px); opacity:1}
+      100%{transform:scale(1) translateY(0)}
+    }
+
+    /* ====== เค้กลอย ====== */
+    .cake{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-20px;
+      width:120px;
+      pointer-events:none;
+      animation: floatCake 4s ease-in-out infinite;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,0.5));
+    }
+    @keyframes floatCake{
+      0%{transform: translateX(-50%) translateY(0) rotate(-2deg)}
+      50%{transform: translateX(-50%) translateY(-36px) rotate(2deg)}
+      100%{transform: translateX(-50%) translateY(0) rotate(-2deg)}
+    }
+
+    /* ====== ฟองอากาศ ====== */
+    .bubbles{position:absolute; inset:0; pointer-events:none;}
+    .bubble{
+      position:absolute;
+      background:rgba(255,255,255,0.06);
+      border-radius:50%;
+      animation: rise 7s linear infinite;
+      filter: blur(0.25px);
+    }
+    @keyframes rise{
+      0%{transform: translateY(100vh) scale(.7); opacity:0}
+      8%{opacity:0.6}
+      100%{transform: translateY(-30vh) scale(1.1); opacity:0}
+    }
+
+    /* ====== ปุ่ม ====== */
+    .controls{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      backdrop-filter: blur(6px);
+    }
+    button.secondary{
+      background:transparent;
+      border:1px dashed rgba(255,255,255,0.04);
+      font-weight:600;
+    }
+
+    /* ====== คำอวยพร ====== */
+    p.msg{
+      margin:12px 24px 0;
+      font-size:16px;
+      color:#dbeafe;
+      opacity:0.95;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width:520px){
+      h1{font-size:26px}
+      .avatar{width:110px;height:110px}
+      .cake{width:140px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="การ์ดอวยพรวันเกิด">
+    <!-- รูปเพื่อน (เปลี่ยน src เป็นรูปเพื่อนของคุณ) -->
+    <div class="avatar" id="avatar">
+      <img id="friendPhoto" src="4.jpg" alt="รูปเพื่อน">
+    </div>
+
+    <!-- ชื่อเพื่อน (เปลี่ยนข้อความด้านใน) -->
+    <h1 id="friendName">สุขสันต์วันเกิด ครู เขต! 🎉</h1>
+
+    <!-- ข้อความอวยพร -->
+    <p class="msg" id="message">ขอให้มีความสุขมาก ๆ สมหวังในทุกสิ่ง สุขภาพแข็งแรงและเจอแต่สิ่งดี ๆ ตลอดปีนี้นะ!</p>
+
+    <!-- ปุ่มควบคุมเพลง / ดาวน์โหลด -->
+    <div class="controls">
+      <button id="playBtn" aria-pressed="false">▶️ เล่นเพลงวันเกิด</button>
+      <button id="stopBtn" class="secondary">⏸ หยุด</button>
+      <button id="downloadBtn" class="secondary">⬇️ ดาวน์โหลดภาพ</button>
+    </div>
+
+    <!-- เค้กลอย (เปลี่ยน src เป็นภาพเค้กของคุณ) -->
+    <img class="cake" id="cake" src="7.png" alt="เค้กลอย">
+
+    <!-- ฟองอากาศ (สร้างด้วย JS) -->
+    <div class="bubbles" id="bubbles"></div>
+
+    <!-- เพลง (เปลี่ยน src เป็นไฟล์เพลง .mp3 ของคุณ) -->
+    <audio id="song" preload="auto" src="3.mp3"></audio>
+  </div>
+
+  <script>
+    // ====== ตั้งค่าที่จะเปลี่ยนเองได้ ======
+    // หากต้องการตั้งชื่อ, ข้อความ และรูป ให้แก้ค่าตรงนี้:
+    const FRIEND_NAME = "บิดเงินได้กี่บาทละครับ ไอ้ควย"; // ชื่อเพื่อน
+    const MESSAGE_TEXT = "ขอให้มีความสุขมาก ๆ นะจ๊ะ! สุขภาพแข็งแรง สมหวังทุกประการ 🎂✨";
+    // รูปเพื่อน: เปลี่ยนค่า src ของ <img id="friendPhoto"> ใน HTML เป็นไฟล์รูปที่คุณมี (เช่น friend.jpg)
+    // รูปเค้ก: เปลี่ยนค่า src ของ <img class="cake"> เป็น cake.png หรือไฟล์ของคุณ
+    // เพลง: แทนที่ src ของ <audio id="song"> ด้วยไฟล์เพลง happy_birthday.mp3
+
+    // ====== ใส่ชื่อและข้อความลงไป ======
+    document.getElementById('friendName').textContent = `สุขสันต์วันเกิด ${FRIEND_NAME}! 🎉`;
+    document.getElementById('message').textContent = MESSAGE_TEXT;
+
+    // ====== ปุ่มเล่นเพลง ======
+    const song = document.getElementById('song');
+    const playBtn = document.getElementById('playBtn');
+    const stopBtn = document.getElementById('stopBtn');
+
+    playBtn.addEventListener('click', async () => {
+      try{
+        await song.play();
+        playBtn.textContent = "⏯ เล่นอยู่ — กดเพื่อเล่นอีกครั้ง";
+        playBtn.setAttribute('aria-pressed','true');
+      }catch(e){
+        // ถ้าเบราว์เซอร์บล็อก autoplay, ให้เปลี่ยนข้อความ
+        playBtn.textContent = "▶️ เริ่มเพลง (กดได้)";
+      }
+    });
+
+    stopBtn.addEventListener('click', () => {
+      song.pause();
+      song.currentTime = 0;
+      playBtn.textContent = "▶️ เล่นเพลงวันเกิด";
+      playBtn.setAttribute('aria-pressed','false');
+    });
+
+    // ====== สร้างฟองแบบสุ่ม ======
+    const bubbles = document.getElementById('bubbles');
+    function makeBubble(){
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = Math.random()*36 + 8;
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = (Math.random()*100) + '%';
+      b.style.bottom = '-10vh';
+      b.style.opacity = Math.random()*0.6 + 0.2;
+      b.style.animationDuration = (6 + Math.random()*6) + 's';
+      bubbles.appendChild(b);
+
+      // ลบเมื่อเสร็จ
+      setTimeout(()=> {
+        b.remove();
+      }, 12000);
+    }
+    // สร้างฟองเป็นระยะ
+    setInterval(makeBubble, 700);
+    // เริ่มสร้างหลายครั้งตอนโหลด
+    for(let i=0;i<8;i++) setTimeout(makeBubble, i*250);
+
+    // ====== ดาวน์โหลดเป็นภาพ (ใช้ html2canvas-like simple) ======
+    // วิธีง่าย: แปลงส่วน card เป็นภาพโดยใช้ SVG foreignObject (works on modern browsers)
+    const downloadBtn = document.getElementById('downloadBtn');
+    downloadBtn.addEventListener('click', async () => {
+      const card = document.querySelector('.card');
+      const rect = card.getBoundingClientRect();
+      const serializer = new XMLSerializer();
+      const cloned = card.cloneNode(true);
+
+      // Remove audio controls from clone for cleaner image
+      const aud = cloned.querySelector('audio');
+      if(aud) aud.remove();
+
+      // Inline styles
+      cloned.style.margin = '0';
+      cloned.style.transform = 'none';
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${rect.width}" height="${rect.height}">
+          <foreignObject width="100%" height="100%">
+            ${serializer.serializeToString(cloned)}
+          </foreignObject>
+        </svg>`;
+      const blob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = rect.width * 2; // higher res
+        c.height = rect.height * 2;
+        const ctx = c.getContext('2d');
+        // white background fallback
+        ctx.fillStyle = '#05060a';
+        ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob((b) => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(b);
+          a.download = `${FRIEND_NAME}_happy_birthday.png`;
+          a.click();
+        }, 'image/png');
+      };
+      img.onerror = () => { alert('การดาวน์โหลดภาพไม่สำเร็จในเบราว์เซอร์นี้ ลองกดปุ่ม Print Screen แทน'); };
+      img.src = url;
+    });
+
+    // ====== เคล็ดลับ: รองรับการอัปโหลดรูปและเพลงจากผู้ใช้ (ไม่จำเป็น) ======
+    // หากต้องการให้ผมเพิ่มฟอร์มให้ผู้ใช้เลือกไฟล์ภาพ/เพลง ให้บอกได้เลย ผมเพิ่มให้ทันที
+  </script>
+</body>
+</html>
